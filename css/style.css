@@ -1,0 +1,212 @@
+/* Configurações gerais */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background-color: #ffffff;
+    color: #292524;
+}
+
+/* Estrutura principal */
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Área do formulário */
+
+.area-formulario {
+    width: 55%;
+    padding: 48px 64px;
+    background-color: #ffffff;
+}
+
+/* Cabeçalho */
+
+.cabecalho {
+    margin-bottom: 40px;
+}
+
+.cabecalho h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.cabecalho p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #57534e;
+}
+
+/* Formulário */
+
+#formulario {
+    width: 100%;
+}
+
+#formulario h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+/* Campos do formulário */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24px;
+    gap: 8px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #57534e;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    height: 48px;
+    padding: 12px 16px;
+    border: 1px solid #d6d3d1;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    color: #292524;
+    outline: none;
+}
+
+.campo input::placeholder {
+    color: #a8a29e;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: #f3541c;
+    outline: 2px solid #fee7d6;
+}
+
+.campo select {
+    cursor: pointer;
+}
+
+/* Termos de aceitação */
+
+.termos {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 32px;
+    margin-bottom: 40px;
+}
+
+.termos input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: #f3541c;
+    cursor: pointer;
+}
+
+.termos label {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #57534e;
+}
+
+.termos strong {
+    color: #e43a12;
+    font-weight: 500;
+}
+
+/* Botões */
+
+.acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.acoes button {
+    min-height: 48px;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Botão cancelar */
+
+#btnCancelar {
+    background-color: #ffffff;
+    color: #e43a12;
+    border: 1px solid #e43a12;
+}
+
+#btnCancelar:hover {
+    background-color: #fff1e8;
+}
+
+/* Botão realizar inscrição */
+
+#btnInscricao {
+    background-color: #e43a12;
+    color: #ffffff;
+    border: 1px solid #e43a12;
+}
+
+#btnInscricao:hover {
+    background-color: #c93210;
+}
+
+/* Painel lateral */
+
+.painel-lateral {
+    width: 45%;
+    background-color: #2135a6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* Ilustração */
+
+.ilustracao {
+    width: 100%;
+    max-width: 500px;
+}
+
+.ilustracao img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Logotipos */
+
+.logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 32px;
+    width: 100%;
+}
+
+.logos img {
+    max-width: 250px;
+    height: auto;
+}
