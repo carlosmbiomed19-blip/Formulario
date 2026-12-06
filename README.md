@@ -41,33 +41,15 @@ O formulário possui os seguintes campos:
 
 ## Funcionalidades implementadas
 
-- Estruturação da página de inscrição.
-- Estilização baseada no protótipo do Figma.
-- Utilização da fonte Poppins.
-- Inserção da ilustração e dos logotipos institucionais.
-- Organização dos campos e botões.
-- Layout responsivo para computadores, notebooks, tablets e celulares.
-- Painel lateral fixo durante a rolagem em computadores.
-- Adaptação do painel lateral para dispositivos móveis.
-- Estilização dos campos válidos e inválidos.
-- Estrutura para apresentação de mensagens de erro.
-- Configuração dos limites de caracteres dos campos.
-- Preparação dos campos para máscaras automáticas.
-- Configuração de atributos de acessibilidade.
-- Destaque visual durante a navegação por teclado.
-- Testes de responsividade em diferentes resoluções.
+- Estruturação e estilização responsiva do formulário.
+- Máscaras automáticas para data de nascimento, CPF e telefone.
+- Validação de e-mail, telefone brasileiro com DDD, CPF e data de nascimento.
+- Mensagens acessíveis para campos inválidos e estados visuais de validação.
+- Ações de envio (valida os dados) e cancelamento (limpa o formulário).
 
-## Funcionalidades em desenvolvimento e integração
+## Funcionalidades pendentes
 
-- Máscara automática da data de nascimento.
-- Máscara automática do CPF.
-- Máscara automática do telefone.
-- Validação do endereço de e-mail.
-- Validação do número de telefone.
-- Validação do CPF.
-- Validação da data de nascimento.
-- Exibição dinâmica das mensagens de erro.
-- Testes funcionais e integração final.
+- Testes funcionais e revisão conjunta da integração.
 
 ## Formatos dos campos
 
@@ -79,7 +61,7 @@ O formulário possui os seguintes campos:
 | Telefone fixo | (00) 0000-0000 | 14 |
 | E-mail | exemplo@email.com | — |
 
-Os campos foram preparados para receber máscaras automáticas por meio do JavaScript, permitindo que os caracteres especiais sejam inseridos durante a digitação após a implementação dessa funcionalidade.
+As máscaras automáticas são aplicadas durante a digitação pelo JavaScript.
 
 ## Design da interface
 
@@ -270,7 +252,7 @@ A interface apresentou comportamento satisfatório nas resoluções avaliadas, a
 
 Os testes realizados contemplam a responsividade e a apresentação visual da interface.
 
-Os testes funcionais das máscaras, validações e mensagens de erro serão realizados durante a integração com o JavaScript.
+Os testes funcionais das máscaras, validações e mensagens de erro ainda precisam ser realizados pela equipe.
 
 ## Acessibilidade
 
@@ -295,7 +277,7 @@ Foram utilizados recursos de acessibilidade na estrutura e na estilização da i
 - Aplicação dos parâmetros visuais do Figma.
 - Inserção da ilustração e dos logotipos.
 - Desenvolvimento da responsividade.
-- Preparação dos campos para máscaras automáticas.
+- Máscaras automáticas para data, CPF e telefone.
 - Estruturação das mensagens de erro.
 - Estilização dos campos válidos e inválidos.
 - Implementação de recursos de acessibilidade.
@@ -367,7 +349,7 @@ As alterações são registradas por meio de commits e integradas à branch prin
 | Estilização das mensagens de erro | Concluída |
 | Testes de responsividade | Concluída |
 | Documentação inicial | Concluída |
-| Integração das funcionalidades JavaScript | Pendente |
+| Integração das funcionalidades JavaScript | Implementada; pendente de revisão conjunta |
 | Testes funcionais | Pendente |
 | Revisão final | Pendente |
 | Submissão do desafio | Pendente |
@@ -384,10 +366,12 @@ As alterações são registradas por meio de commits e integradas à branch prin
 
 ## Status do projeto
 
-A interface do formulário encontra-se implementada, com os ajustes visuais, a responsividade e a documentação inicial concluídos.
-
-As etapas de integração das funcionalidades JavaScript, testes funcionais e revisão final permanecem pendentes.
-
+As funcionalidades JavaScript foram implementadas nesta cópia. A equipe ainda precisa executar os testes funcionais, revisar a integração e concluir a submissão.
 ---
 
 Projeto desenvolvido para fins educacionais como parte do Desafio 2 do Programa Trilhas.
+
+
+
+
+
