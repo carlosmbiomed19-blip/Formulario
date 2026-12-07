@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Testes Funcionais - Programa Trilhas</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            background-color: #F5F5F5;
+            color: #292524;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 24px;
+            background-color: #FFFFFF;
+            border-radius: 8px;
+        }
+
+        h1 {
+            color: #2135A6;
+        }
+
+        button {
+            padding: 12px 24px;
+            background-color: #E43A12;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #C93210;
+        }
+
+        .tabela-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 24px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border: 1px solid #D6D3D1;
+            text-align: left;
+        }
+
+        th {
+            background-color: #2135A6;
+            color: #FFFFFF;
+        }
+
+        .aprovado {
+            color: #15803D;
+            font-weight: bold;
+        }
+
+        .reprovado {
+            color: #DC2626;
+            font-weight: bold;
+        }
+
+        #resumo {
+            margin-top: 24px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main>
+
+        <h1>Testes Funcionais do Formulário</h1>
+
+        <p>Programa Trilhas — Desafio 2</p>
+
+        <p>
+            Verificação automatizada das validações,
+            máscaras e interações do formulário de inscrição.
+        </p>
+
+        <button id="executarTestes" type="button">
+            Executar testes
+        </button>
+
+        <div id="resumo" aria-live="polite"></div>
+
+        <div class="tabela-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nº</th>
+                        <th>Categoria</th>
+                        <th>Teste</th>
+                        <th>Entrada</th>
+                        <th>Esperado</th>
+                        <th>Obtido</th>
+                        <th>Resultado</th>
+                    </tr>
+                </thead>
+
+                <tbody id="resultados"></tbody>
+            </table>
+
+        </div>
+
+    </main>
+
+    <!-- Estrutura auxiliar utilizada nos testes -->
+    <form id="formulario" hidden novalidate>
+
+        <input type="text" id="nome">
+
+        <input type="text" id="dataNascimento">
+        <small id="erroDataNascimento"></small>
+
+        <input type="text" id="cpf">
+        <small id="erroCpf"></small>
+
+        <select id="sexo">
+            <option value="">Selecione</option>
+            <option value="masculino">Masculino</option>
+        </select>
+
+        <input type="email" id="email">
+        <small id="erroEmail"></small>
+
+        <input type="tel" id="telefone">
+        <small id="erroTelefone"></small>
+
+        <input type="checkbox" id="termos" required>
+        <small id="erroTermos"></small>
+
+        <button type="button" id="btnCancelar">
+            Cancelar
+        </button>
+
+        <button type="submit" id="btnInscricao">
+            Fazer inscrição
+        </button>
+
+    </form>
+
+    <!-- Código JavaScript original do projeto -->
+    <script src="js/script.js"></script>
+
+    <script>
+        'use strict';
+
+        const form = document.getElementById('formulario');
+        const resultados = document.getElementById('resultados');
+        const resumo = document.getElementById('resumo');
+
+        const campos = {
+            nome: document.getElementById('nome'),
+            dataNascimento: document.getElementById('dataNascimento'),
+            cpf: document.getElementById('cpf'),
+            sexo: document.getElementById('sexo'),
+            email: document.getElementById('email'),
+            telefone: document.getElementById('telefone'),
+            termos: document.getElementById('termos')
+        };
+
+        const mensagens = {
+            dataNascimento: document.getElementById('erroDataNascimento'),
+            cpf: document.getElementById('erroCpf'),
+            email: document.getElementById('erroEmail'),
+            telefone: document.getElementById('erroTelefone'),
+            termos: document.getElementById('erroTermos')
+        };
+
+        let total = 0;
+        let aprovados = 0;
+        let alertas = [];
+
+        const alertOriginal = window.alert;
+
+        // Registrar o resultado de cada teste
+        function registrar(
+            categoria,
+            descricao,
+            entrada,
+            esperado,
+            obtido
+        ) {
+            total++;
+
+            const aprovado = esperado === obtido;
+
+            if (aprovado) {
+                aprovados++;
+            }
+
+            const linha = document.createElement('tr');
+
+            const valores = [
+                total,
+                categoria,
+                descricao,
+                entrada,
+                esperado,
+                obtido,
+                aprovado ? 'APROVADO' : 'REPROVADO'
+            ];
+
+            valores.forEach((valor, indice) => {
+
+                const celula = document.createElement('td');
+
+                celula.textContent = String(valor);
+
+                if (indice === 6) {
+                    celula.className = aprovado
+                        ? 'aprovado'
+                        : 'reprovado';
+                }
+
+                linha.appendChild(celula);
+
+            });
+
+            resultados.appendChild(linha);
+        }
+
+        // Simular a digitação
+        function preencher(campo, valor) {
+
+            campo.value = valor;
+
+            campo.dispatchEvent(
+                new Event('input', {
+                    bubbles: true
+                })
+            );
+        }
+
+        // Simular a seleção dos termos
+        function selecionarTermos(valor) {
+
+            campos.termos.checked = valor;
+
+            campos.termos.dispatchEvent(
+                new Event('change', {
+                    bubbles: true
+                })
+            );
+        }
+
+        // Simular o envio do formulário
+        function enviarFormulario() {
+
+            alertas = [];
+
+            const evento = new Event('submit', {
+                bubbles: true,
+                cancelable: true
+            });
+
+            form.dispatchEvent(evento);
+
+            return alertas.length > 0;
+        }
+
+        // Restaurar o formulário
+        function cancelarFormulario() {
+
+            document.getElementById('btnCancelar').click();
+
+            alertas = [];
+        }
+
+        // Preencher dados válidos
+        function preencherDadosValidos() {
+
+            cancelarFormulario();
+
+            preencher(campos.nome, 'Participante Teste');
+            preencher(campos.dataNascimento, '15082000');
+            preencher(campos.cpf, '52998224725');
+            preencher(campos.email, 'teste@exemplo.com');
+            preencher(campos.telefone, '98912345678');
+
+            campos.sexo.value = 'masculino';
+
+            selecionarTermos(true);
+        }
+
+        // Testar as validações dos campos
+        function testarCampo(
+            categoria,
+            descricao,
+            chave,
+            entrada,
+            esperado
+        ) {
+
+            preencherDadosValidos();
+
+            // Atribuição direta para testar a validação
+            // independentemente da máscara.
+            campos[chave].value = entrada;
+
+            enviarFormulario();
+
+            const obtido =
+                campos[chave].getAttribute('aria-invalid') === 'false';
+
+            registrar(
+                categoria,
+                descricao,
+                entrada,
+                esperado,
+                obtido
+            );
+        }
+
+        // Testar a aplicação automática das máscaras
+        function testarMascara(
+            descricao,
+            chave,
+            entrada,
+            esperado
+        ) {
+
+            cancelarFormulario();
+
+            preencher(campos[chave], entrada);
+
+            registrar(
+                'Máscaras',
+                descricao,
+                entrada,
+                esperado,
+                campos[chave].value
+            );
+        }
+
+        // Executar a bateria de testes
+        function executarTestes() {
+
+            resultados.innerHTML = '';
+            resumo.textContent = '';
+
+            total = 0;
+            aprovados = 0;
+            alertas = [];
+
+            // Capturar alertas sem interromper os testes
+            window.alert = mensagem => {
+                alertas.push(mensagem);
+            };
+
+            try {
+
+                // =========================
+                // E-MAIL
+                // =========================
+
+                testarCampo(
+                    'E-mail',
+                    'Endereço válido',
+                    'email',
+                    'teste@exemplo.com',
+                    true
+                );
+
+                testarCampo(
+                    'E-mail',
+                    'Endereço sem arroba',
+                    'email',
+                    'testeexemplo.com',
+                    false
+                );
+
+                testarCampo(
+                    'E-mail',
+                    'Domínio incompleto',
+                    'email',
+                    'teste@exemplo',
+                    false
+                );
+
+                testarCampo(
+                    'E-mail',
+                    'Campo vazio',
+                    'email',
+                    '',
+                    false
+                );
+
+                // =========================
+                // CPF
+                // =========================
+
+                testarCampo(
+                    'CPF',
+                    'CPF válido',
+                    'cpf',
+                    '529.982.247-25',
+                    true
+                );
+
+                testarCampo(
+                    'CPF',
+                    'Dígitos verificadores incorretos',
+                    'cpf',
+                    '529.982.247-26',
+                    false
+                );
+
+                testarCampo(
+                    'CPF',
+                    'Sequência repetida',
+                    'cpf',
+                    '111.111.111-11',
+                    false
+                );
+
+                testarCampo(
+                    'CPF',
+                    'CPF incompleto',
+                    'cpf',
+                    '123456789',
+                    false
+                );
+
+                testarCampo(
+                    'CPF',
+                    'Campo vazio',
+                    'cpf',
+                    '',
+                    false
+                );
+
+                // =========================
+                // TELEFONE
+                // =========================
+
+                testarCampo(
+                    'Telefone',
+                    'Celular válido',
+                    'telefone',
+                    '(98) 91234-5678',
+                    true
+                );
+
+                testarCampo(
+                    'Telefone',
+                    'Telefone fixo válido',
+                    'telefone',
+                    '(98) 3234-5678',
+                    true
+                );
+
+                testarCampo(
+                    'Telefone',
+                    'Número incompleto',
+                    'telefone',
+                    '989123',
+                    false
+                );
+
+                testarCampo(
+                    'Telefone',
+                    'DDD inválido',
+                    'telefone',
+                    '(00) 91234-5678',
+                    false
+                );
+
+                testarCampo(
+                    'Telefone',
+                    'Celular sem o dígito inicial 9',
+                    'telefone',
+                    '(98) 81234-5678',
+                    false
+                );
+
+                testarCampo(
+                    'Telefone',
+                    'Número com sequência repetida',
+                    'telefone',
+                    '(98) 99999-9999',
+                    false
+                );
+
+                testarCampo(
+                    'Telefone',
+                    'Telefone fixo com prefixo inválido',
+                    'telefone',
+                    '(98) 1234-5678',
+                    false
+                );
+
+                testarCampo(
+                    'Telefone',
+                    'Campo vazio',
+                    'telefone',
+                    '',
+                    false
+                );
+
+                // =========================
+                // DATA DE NASCIMENTO
+                // =========================
+
+                testarCampo(
+                    'Data',
+                    'Data válida',
+                    'dataNascimento',
+                    '15/08/2000',
+                    true
+                );
+
+                testarCampo(
+                    'Data',
+                    'Data inexistente',
+                    'dataNascimento',
+                    '31/02/2000',
+                    false
+                );
+
+                testarCampo(
+                    'Data',
+                    'Ano bissexto',
+                    'dataNascimento',
+                    '29/02/2000',
+                    true
+                );
+
+                testarCampo(
+                    'Data',
+                    'Ano não bissexto',
+                    'dataNascimento',
+                    '29/02/2001',
+                    false
+                );
+
+                testarCampo(
+                    'Data',
+                    'Data futura',
+                    'dataNascimento',
+                    '01/01/' + (new Date().getFullYear() + 1),
+                    false
+                );
+
+                testarCampo(
+                    'Data',
+                    'Mês inexistente',
+                    'dataNascimento',
+                    '15/13/2000',
+                    false
+                );
+
+                testarCampo(
+                    'Data',
+                    'Dia inexistente',
+                    'dataNascimento',
+                    '00/12/2000',
+                    false
+                );
+
+                testarCampo(
+                    'Data',
+                    'Ano anterior a 1900',
+                    'dataNascimento',
+                    '15/08/1899',
+                    false
+                );
+
+                testarCampo(
+                    'Data',
+                    'Data incompleta',
+                    'dataNascimento',
+                    '15/08/20',
+                    false
+                );
+
+                testarCampo(
+                    'Data',
+                    'Campo vazio',
+                    'dataNascimento',
+                    '',
+                    false
+                );
+
+                // =========================
+                // MÁSCARAS
+                // =========================
+
+                testarMascara(
+                    'Formatação da data',
+                    'dataNascimento',
+                    '15082000',
+                    '15/08/2000'
+                );
+
+                testarMascara(
+                    'Limitação de dígitos da data',
+                    'dataNascimento',
+                    '150820001234',
+                    '15/08/2000'
+                );
+
+                testarMascara(
+                    'Remoção de letras da data',
+                    'dataNascimento',
+                    '15abc082000',
+                    '15/08/2000'
+                );
+
+                testarMascara(
+                    'Formatação do CPF',
+                    'cpf',
+                    '52998224725',
+                    '529.982.247-25'
+                );
+
+                testarMascara(
+                    'Limitação de dígitos do CPF',
+                    'cpf',
+                    '529982247251234',
+                    '529.982.247-25'
+                );
+
+                testarMascara(
+                    'Remoção de letras do CPF',
+                    'cpf',
+                    '529abc98224725',
+                    '529.982.247-25'
+                );
+
+                testarMascara(
+                    'Formatação de celular',
+                    'telefone',
+                    '98912345678',
+                    '(98) 91234-5678'
+                );
+
+                testarMascara(
+                    'Formatação de telefone fixo',
+                    'telefone',
+                    '9832345678',
+                    '(98) 3234-5678'
+                );
+
+                testarMascara(
+                    'Limitação de dígitos do telefone',
+                    'telefone',
+                    '989123456781234',
+                    '(98) 91234-5678'
+                );
+
+                testarMascara(
+                    'Remoção de letras do telefone',
+                    'telefone',
+                    '98abc912345678',
+                    '(98) 91234-5678'
+                );
+
+                // =========================
+                // TERMOS DE ACEITAÇÃO
+                // =========================
+
+                preencherDadosValidos();
+
+                selecionarTermos(false);
+
+                const envioSemTermos = enviarFormulario();
+
+                registrar(
+                    'Termos',
+                    'Bloquear inscrição sem aceitar os termos',
+                    'Desmarcado',
+                    false,
+                    envioSemTermos
+                );
+
+                registrar(
+                    'Termos',
+                    'Exibir mensagem de erro',
+                    'Desmarcado',
+                    true,
+                    mensagens.termos.textContent !== ''
+                );
+
+                registrar(
+                    'Termos',
+                    'Aplicar estado de erro',
+                    'Desmarcado',
+                    true,
+                    campos.termos.classList.contains('invalido')
+                );
+
+                registrar(
+                    'Termos',
+                    'Indicar erro para acessibilidade',
+                    'Desmarcado',
+                    'true',
+                    campos.termos.getAttribute('aria-invalid')
+                );
+
+                selecionarTermos(true);
+
+                registrar(
+                    'Termos',
+                    'Remover mensagem após aceitação',
+                    'Marcado',
+                    '',
+                    mensagens.termos.textContent
+                );
+
+                registrar(
+                    'Termos',
+                    'Remover estado de erro',
+                    'Marcado',
+                    false,
+                    campos.termos.classList.contains('invalido')
+                );
+
+                registrar(
+                    'Termos',
+                    'Permitir validação após aceitação',
+                    'Marcado',
+                    true,
+                    enviarFormulario()
+                );
+
+                selecionarTermos(false);
+
+                registrar(
+                    'Termos',
+                    'Bloquear novamente após desmarcar',
+                    'Desmarcado',
+                    false,
+                    enviarFormulario()
+                );
+
+                // =========================
+                // INTEGRAÇÃO
+                // =========================
+
+                preencherDadosValidos();
+
+                registrar(
+                    'Integração',
+                    'Mensagem de sucesso com dados válidos',
+                    'Formulário válido',
+                    true,
+                    enviarFormulario()
+                );
+
+                preencher(campos.email, 'emailinvalido');
+
+                registrar(
+                    'Integração',
+                    'Bloquear envio com dados inválidos',
+                    'E-mail inválido',
+                    false,
+                    enviarFormulario()
+                );
+
+                registrar(
+                    'Integração',
+                    'Exibir mensagem de erro do e-mail',
+                    'E-mail inválido',
+                    true,
+                    mensagens.email.textContent !== ''
+                );
+
+                preencher(campos.email, 'teste@exemplo.com');
+
+                registrar(
+                    'Integração',
+                    'Remover mensagem após corrigir e-mail',
+                    'E-mail corrigido',
+                    '',
+                    mensagens.email.textContent
+                );
+
+                registrar(
+                    'Integração',
+                    'Aplicar estado de sucesso',
+                    'E-mail corrigido',
+                    true,
+                    campos.email.classList.contains('valido')
+                );
+
+                // =========================
+                // BOTÃO CANCELAR
+                // =========================
+
+                preencherDadosValidos();
+
+                enviarFormulario();
+
+                selecionarTermos(false);
+
+                enviarFormulario();
+
+                cancelarFormulario();
+
+                registrar(
+                    'Cancelar',
+                    'Limpar nome',
+                    'Clique no botão',
+                    '',
+                    campos.nome.value
+                );
+
+                registrar(
+                    'Cancelar',
+                    'Limpar CPF',
+                    'Clique no botão',
+                    '',
+                    campos.cpf.value
+                );
+
+                registrar(
+                    'Cancelar',
+                    'Limpar data',
+                    'Clique no botão',
+                    '',
+                    campos.dataNascimento.value
+                );
+
+                registrar(
+                    'Cancelar',
+                    'Limpar e-mail',
+                    'Clique no botão',
+                    '',
+                    campos.email.value
+                );
+
+                registrar(
+                    'Cancelar',
+                    'Limpar telefone',
+                    'Clique no botão',
+                    '',
+                    campos.telefone.value
+                );
+
+                registrar(
+                    'Cancelar',
+                    'Restaurar seleção de sexo',
+                    'Clique no botão',
+                    '',
+                    campos.sexo.value
+                );
+
+                registrar(
+                    'Cancelar',
+                    'Desmarcar termos',
+                    'Clique no botão',
+                    false,
+                    campos.termos.checked
+                );
+
+                registrar(
+                    'Cancelar',
+                    'Remover mensagens de erro',
+                    'Clique no botão',
+                    true,
+                    Object.values(mensagens).every(
+                        mensagem => mensagem.textContent === ''
+                    )
+                );
+
+                registrar(
+                    'Cancelar',
+                    'Remover estados de validação',
+                    'Clique no botão',
+                    true,
+                    Object.values(campos).every(
+                        campo =>
+                            !campo.classList.contains('invalido') &&
+                            !campo.classList.contains('valido')
+                    )
+                );
+
+                registrar(
+                    'Cancelar',
+                    'Remover atributos de erro',
+                    'Clique no botão',
+                    true,
+                    Object.values(campos).every(
+                        campo => !campo.hasAttribute('aria-invalid')
+                    )
+                );
+
+            } catch (erro) {
+
+                registrar(
+                    'Execução',
+                    'Erro inesperado',
+                    '-',
+                    'Sem erros',
+                    erro.message
+                );
+
+                console.error(erro);
+
+            } finally {
+
+                // Restaurar o comportamento original dos alertas
+                window.alert = alertOriginal;
+
+            }
+
+            // =========================
+            // RESULTADO FINAL
+            // =========================
+
+            const reprovados = total - aprovados;
+
+            const percentual = total > 0
+                ? ((aprovados / total) * 100).toFixed(2)
+                : '0.00';
+
+            resumo.textContent =
+                'Total: ' + total +
+                ' | Aprovados: ' + aprovados +
+                ' | Reprovados: ' + reprovados +
+                ' | Aproveitamento: ' + percentual + '%';
+
+            resumo.className = reprovados === 0 && total === 60
+                ? 'aprovado'
+                : 'reprovado';
+        }
+
+        document.getElementById('executarTestes')
+            .addEventListener('click', executarTestes);
+
+    </script>
+
+</body>
+
+</html>

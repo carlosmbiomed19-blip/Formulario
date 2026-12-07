@@ -127,8 +127,7 @@ body {
 }
 
 /* Campos de seleção */
-.campo select,
-.campo input[type="date"] {
+.campo select {
     cursor: pointer;
 }
 
@@ -181,14 +180,17 @@ small.erro:empty,
     box-shadow: 0 0 0 2px #DCFCE7;
 }
 
+/* Área dos termos de aceitação */
+.area-termos {
+    margin-top: 48px;
+    margin-bottom: 64px;
+}
+
 /* Termos de aceitação */
 .termos {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-
-    margin-top: 48px;
-    margin-bottom: 64px;
 }
 
 /* Caixa de seleção */
@@ -215,6 +217,33 @@ small.erro:empty,
 .termos a {
     color: var(--laranja);
     font-weight: 500;
+}
+
+/* Caixa de seleção com erro */
+.termos input[type="checkbox"].invalido,
+.termos input[type="checkbox"][aria-invalid="true"] {
+    outline: 2px solid var(--erro);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Mensagem de erro dos termos */
+#erroTermos {
+    display: block;
+    color: var(--erro);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+
+    margin-top: 8px;
+    margin-left: 36px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Remove o espaço quando os termos não apresentam erro */
+#erroTermos:empty {
+    margin-top: 0;
 }
 
 /* Organização dos botões */
@@ -282,6 +311,13 @@ small.erro:empty,
 .acoes button:focus-visible,
 .termos input:focus-visible {
     outline: 2px solid var(--laranja);
+    outline-offset: 3px;
+}
+
+/* Foco na caixa de seleção inválida */
+.termos input[type="checkbox"].invalido:focus-visible,
+.termos input[type="checkbox"][aria-invalid="true"]:focus-visible {
+    outline: 2px solid var(--erro);
     outline-offset: 3px;
 }
 
@@ -397,7 +433,7 @@ img.logos {
         width: 180px;
     }
 
-    .termos {
+    .area-termos {
         margin-top: 40px;
         margin-bottom: 40px;
     }
@@ -442,7 +478,7 @@ img.logos {
         width: 150px;
     }
 
-    .termos {
+    .area-termos {
         margin-top: 32px;
         margin-bottom: 32px;
     }

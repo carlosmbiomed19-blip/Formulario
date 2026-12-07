@@ -108,7 +108,7 @@
 
                         <select id="sexo" name="sexo">
 
-                            <option value>
+                            <option value="">
                                 Selecione
                             </option>
 
@@ -175,27 +175,37 @@
                     </div>
 
                     <!-- Termos de aceitação -->
-                    <div class="termos">
+                    <div class="area-termos">
 
-                        <input type="checkbox"
-                            id="termos"
-                            name="termos">
+                        <div class="termos">
 
-                        <label for="termos">
+                            <input type="checkbox"
+                                id="termos"
+                                name="termos"
+                                required
+                                aria-describedby="erroTermos">
 
-                            Declaro que li e concordo com os
+                            <label for="termos">
 
-                            <strong>
-                                Termos e Condições
-                            </strong>
+                                Declaro que li e concordo com os
 
-                            e com a
+                                <strong>
+                                    Termos e Condições
+                                </strong>
 
-                            <strong>
-                                Política de Privacidade.
-                            </strong>
+                                e com a
 
-                        </label>
+                                <strong>
+                                    Política de Privacidade.
+                                </strong>
+
+                            </label>
+
+                        </div>
+
+                        <small class="erro"
+                            id="erroTermos"
+                            aria-live="polite"></small>
 
                     </div>
 
