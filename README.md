@@ -1,4 +1,4 @@
-# Formulário de Inscrição — Programa Trilhas
+int# Formulário de Inscrição — Programa Trilhas
 
 ## Sobre o projeto
 
@@ -708,7 +708,7 @@ Foram utilizados recursos de acessibilidade na estrutura, na estilização e nas
 
 ## Divisão de responsabilidades
 
-### Integrante 1 — Carlos
+### Integrante 1 — Carlos Souza
 
 Principais contribuições:
 
@@ -730,7 +730,7 @@ Principais contribuições:
 - Execução dos testes funcionais.
 - Elaboração e atualização da documentação do projeto.
 
-### Integrante 2
+### Integrante 2 — Alcyenny Silva
 
 Principais contribuições:
 
